@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation Results for IPW of Count Exposures</title>
+<link rel="stylesheet" href="assets/style.css?v=__BUILD__">
+</head>
+<body>
+<header>
+  <h1>Simulation Results for IPW of Count Exposures</h1>
+</header>
+
+<main>
+  <aside id="controls">
+    <h2>Simulation Parameters</h2>
+
+    <label for="sel-ate">Effect Size (ATE)</label>
+    <select id="sel-ate"></select>
+
+    <div id="wrap-mech">
+      <label for="sel-mech">Missingness Mechanism</label>
+      <select id="sel-mech"></select>
+    </div>
+
+    <div id="wrap-phi">
+      <label for="sel-phi">Proportion of Missingness</label>
+      <select id="sel-phi"></select>
+    </div>
+
+    <label for="sel-weight">Winsorise at 99th perc</label>
+    <select id="sel-weight">
+      <option value="raw" selected>No</option>
+      <option value="win">Yes</option>
+    </select>
+
+    <label>Exposure Distribution</label>
+    <div id="chk-dgm" class="checkgroup"></div>
+
+    <h2>View Selection</h2>
+    <label for="sel-view">Result Type to View</label>
+    <select id="sel-view">
+      <option value="models" selected>Model Performance</option>
+      <option value="balance">Covariate Balance</option>
+    </select>
+
+    <label>Method</label>
+    <div id="chk-method" class="checkgroup"></div>
+
+    <h2>Downloads</h2>
+    <button id="btn-csv">Download table (.csv)</button>
+    <button id="btn-plot">Download current plot</button>
+  </aside>
+
+  <section id="content">
+    <nav id="tabs">
+      <button class="tab active" data-tab="table">Summary Table</button>
+      <button class="tab" data-tab="bias">Bias Plot</button>
+      <button class="tab" data-tab="coverage">Coverage Plot</button>
+      <button class="tab" data-tab="zip">Zip Plot</button>
+    </nav>
+
+    <div id="pane-table" class="pane active">
+      <div id="tablebox"></div>
+      <p id="tablenote" class="note"></p>
+    </div>
+
+    <div id="pane-bias" class="pane">
+      <img id="img-bias" alt="Bias plot">
+    </div>
+
+    <div id="pane-coverage" class="pane">
+      <img id="img-coverage" alt="Coverage plot">
+    </div>
+
+    <div id="pane-zip" class="pane">
+      <img id="img-zip" alt="Zip plot">
+    </div>
+  </section>
+</main>
+
+<script src="assets/app.js?v=__BUILD__"></script>
+</body>
+</html>
